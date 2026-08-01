@@ -4,12 +4,15 @@ import org.springframework.beans.factory.annotation.Autowired;
 
 public class Order {
 
-    @Autowired
     private Integer code;
-    @Autowired
     private Double basic;
-    @Autowired
     private Double discount;
+
+    public Order(Integer code, Double basic, Double discount) {
+        this.code = code;
+        this.basic = basic;
+        this.discount = discount;
+    }
 
     public Integer getCode() {
         return code;
