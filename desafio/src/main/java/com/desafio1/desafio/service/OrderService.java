@@ -6,8 +6,9 @@ import org.springframework.stereotype.Service;
 @Service
 public class OrderService {
 
-   public double total(Order order) {
-       Double percentage = order.getDiscount() / 100;
-       return order.getBasic() * percentage;
+   public double total(Order order, Double shipping) {
+       double discountAmount = order.getBasic() * (order.getDiscount() / 100);
+       double valueWithDiscount = order.getBasic() - discountAmount;
+       return valueWithDiscount + shipping;
    }
 }
