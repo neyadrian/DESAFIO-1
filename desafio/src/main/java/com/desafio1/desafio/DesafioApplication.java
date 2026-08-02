@@ -29,14 +29,14 @@ public class DesafioApplication implements CommandLineRunner {
 	@Override
 	public void run(String... args) throws Exception {
 		Scanner sc = new Scanner(System.in);
-		Locale.setDefault(Locale.US);
+		sc.useLocale(Locale.US);
 
 
-		System.out.println("Digite o código: ");
+		System.out.print("Digite o código: ");
 		Integer code = sc.nextInt();
-		System.out.println("Digite o valor: ");
+		System.out.print("Digite o valor: ");
 		Double basic = sc.nextDouble();
-		System.out.println("Digite o desconto: ");
+		System.out.print("Digite o desconto: ");
 		Double discount = sc.nextDouble();
 
 		Order order = new Order(code, basic, discount);

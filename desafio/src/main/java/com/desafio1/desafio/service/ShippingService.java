@@ -6,15 +6,13 @@ import org.springframework.stereotype.Service;
 @Service
 public class ShippingService {
 
-    public Double shipment(Order order) {
-        if (order.getBasic() < 100.0) {
-            order.setBasic(order.getBasic() + 20.0);
-        } else if (order.getBasic() >= 100.0) {
-            order.setBasic(order.getBasic() + 12.0);
+    public Double shipment(Double basic) {
+        if (basic < 100.0) {
+            return 20.0;
+        } else if (basic < 200.0) {
+            return 12.0;
         } else {
-            order.setBasic(order.getBasic());
+            return 0.0;
         }
-
-        return order.getBasic();
     }
 }
