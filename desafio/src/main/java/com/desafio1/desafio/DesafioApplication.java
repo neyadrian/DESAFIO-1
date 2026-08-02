@@ -41,8 +41,7 @@ public class DesafioApplication implements CommandLineRunner {
 
 		Order order = new Order(code, basic, discount);
 
-		Double shipping = shippingService.shipment(order.getBasic());
-		double total = orderService.total(order, shipping);
+		double total = orderService.total(order);
 
 		System.out.printf("Pedido código %d%n", order.getCode());
 		System.out.printf("Valor total: R$ %.2f%n", total);
