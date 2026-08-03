@@ -2,15 +2,11 @@ package com.desafio1.desafio;
 
 import com.desafio1.desafio.entities.Order;
 import com.desafio1.desafio.service.OrderService;
-import com.desafio1.desafio.service.ShippingService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.ComponentScan;
-
-import java.util.Locale;
-import java.util.Scanner;
 
 
 @SpringBootApplication
@@ -18,9 +14,7 @@ import java.util.Scanner;
 public class DesafioApplication implements CommandLineRunner {
 
 	@Autowired
-	ShippingService shippingService = new ShippingService();
-	@Autowired
-	OrderService orderService = new OrderService();
+	OrderService orderService;
 
 	public static void main(String[] args) {
 		SpringApplication.run(DesafioApplication.class, args);
@@ -28,25 +22,12 @@ public class DesafioApplication implements CommandLineRunner {
 
 	@Override
 	public void run(String... args) throws Exception {
-		Scanner sc = new Scanner(System.in);
-		sc.useLocale(Locale.US);
 
-
-		System.out.print("Digite o código: ");
-		Integer code = sc.nextInt();
-		System.out.print("Digite o valor: ");
-		Double basic = sc.nextDouble();
-		System.out.print("Digite o desconto: ");
-		Double discount = sc.nextDouble();
-
-		Order order = new Order(code, basic, discount);
+		Order order = new Order(1034, 150.0, 20.0);
 
 		double total = orderService.total(order);
 
 		System.out.printf("Pedido código %d%n", order.getCode());
 		System.out.printf("Valor total: R$ %.2f%n", total);
-
-
-		sc.close();
 	}
 }
